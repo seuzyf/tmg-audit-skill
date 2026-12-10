@@ -25,7 +25,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from budget_batch import commit_batch, compare_versions, coverage_status, format_citation, next_batch, verify_report_citations
 from evidence_store import analyze_reply_tables, build_evidence_store
-from init_check import load_rules_default, probe_capabilities, render_init_guide
+from init_check import install_dependencies, load_rules_default, probe_capabilities, render_init_guide
 from mail_timeline import evaluate_timeline
 
 RULES = load_rules_default()
@@ -185,11 +185,25 @@ def _current_task(db: sqlite3.Connection) -> str | None:
 
 
 def _cmd_init(opts: argparse.Namespace) -> None:
+    install_res = None
+    if opts.install_deps:
+        install_res = install_dependencies(SKILL_ROOT / "requirements.txt")
     caps = probe_capabilities()
     if opts.json:
-        print(json.dumps({"capabilities": caps, "materials": RULES["materials"], "tasks": [{"id": t["id"], "name": t["name"], "requires": t["requires"]} for t in RULES["tasks"]]}, ensure_ascii=False, indent=2))
+        print(
+            json.dumps(
+                {
+                    "install_result": install_res,
+                    "capabilities": caps,
+                    "materials": RULES["materials"],
+                    "tasks": [{"id": t["id"], "name": t["name"], "requires": t["requires"]} for t in RULES["tasks"]],
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
     else:
-        print(render_init_guide(RULES, caps))
+        print(render_init_guide(RULES, caps, install_result=install_res))
 
 
 def _cmd_prepare(opts: argparse.Namespace) -> None:
@@ -523,7 +537,7 @@ def _cmd_report(opts: argparse.Namespace) -> None:
         executed_map = {r[0]: r for r in executed}
 
         sections = [
-            "# TMG 生产设备采购流程遵从性总报告",
+            "# 设备选型流程遵从性审核总报告",
             "",
             precheck,
             "",
@@ -567,11 +581,12 @@ def _cmd_report(opts: argparse.Namespace) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="TMG 生产设备采购审核统一 CLI")
+    parser = argparse.ArgumentParser(description="设备选型流程遵从性审核 Skill 本地 CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_init = sub.add_parser("init", help="初始化能力自检并输出中文首次使用引导")
+    p_init = sub.add_parser("init", help="初始化检查运行环境与依赖状态，并输出中文首次使用引导")
     p_init.add_argument("--json", action="store_true")
+    p_init.add_argument("--install-deps", action="store_true", help="自动通过 pip 安装 requirements.txt 依赖并复检")
 
     p_prep = sub.add_parser("prepare", help="只读遍历输入材料、构建本地证据库并预检")
     p_prep.add_argument("inputs", nargs="+")

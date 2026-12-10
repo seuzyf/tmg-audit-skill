@@ -43,14 +43,14 @@ class AcceptanceTests(unittest.TestCase):
         r = subprocess.run([sys.executable, str(RULES_BUILD), "--verify"], text=True, encoding="utf-8", capture_output=True, check=True)
         self.assertIn("9 类材料，14 项检查", r.stdout)
 
-        # 若本地存在 llmv2 源码树，补充验证兼容 d0c362f 的 'timeline_check.json json' 文件名
+        # 验证独立规则校验及旧格式源树兼容（当本地存在源码树时）
         import shutil
         import build_rules
-        llmv2_src = DELIVERY_DIR.parent / "llmv2" / "src"
-        if llmv2_src.exists():
+        ext_src = DELIVERY_DIR.parent / "llmv2" / "src"
+        if ext_src.exists():
             with tempfile.TemporaryDirectory() as tmp:
-                fake_repo = Path(tmp) / "llmv2_old"
-                shutil.copytree(llmv2_src, fake_repo / "src")
+                fake_repo = Path(tmp) / "src_old"
+                shutil.copytree(ext_src, fake_repo / "src")
                 tl_src = fake_repo / "src" / "audit_tasks" / "timeline_check.json"
                 if tl_src.exists():
                     tl_src.rename(fake_repo / "src" / "audit_tasks" / "timeline_check.json json")
@@ -60,15 +60,16 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertEqual(tl_task["source_json"], "timeline_check.json")
 
         init_res = run_cli(CLI_PATH, "init")
-        self.assertIn("初始化完成", init_res.stdout)
-        self.assertIn("零外部依赖开箱可用", init_res.stdout)
+        self.assertIn("设备选型流程遵从性审核 Skill（tmg-audit）— 初始化与环境检查", init_res.stdout)
+        self.assertIn("运行环境与依赖检查", init_res.stdout)
+        self.assertIn("requirements.txt", init_res.stdout)
+        self.assertIn("init --install-deps", init_res.stdout)
         self.assertIn("9 类送审材料", init_res.stdout)
-        self.assertIn("14 项审核检查清单", init_res.stdout)
+        self.assertIn("14 项流程遵从性检查清单", init_res.stdout)
 
-    def test_01_strict_rule_parity_with_llmv2(self) -> None:
-        """严格校验：随包规则与 CLI rule/next 输出与 llmv2 源码（经“合规→流程遵从性”术语平滑替换）完全一致，且无残留“合规”用词。"""
+    def test_01_strict_rule_parity(self) -> None:
+        """严格校验：随包规则与 CLI rule/next 输出逐字段逐字符完全一致，且无残留“合规”或无关表述。"""
         import re
-        import build_rules
         packaged = json.loads((SKILL_DIR / "rules" / "tmg_rules.json").read_text("utf-8"))
         self.assertEqual(len(packaged["materials"]), 9)
         self.assertEqual(len(packaged["tasks"]), 14)
@@ -84,21 +85,7 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(cli_rule["inputs"], tpkg["inputs"])
             self.assertEqual(cli_rule["tail"], tpkg.get("tail", ""))
 
-        llmv2_root = DELIVERY_DIR.parent / "llmv2"
-        if (llmv2_root / "src" / "config" / "materials.ts").exists():
-            src_materials = build_rules.parse_materials_ts(llmv2_root / "src" / "config" / "materials.ts")
-            src_defs = build_rules.parse_task_defs_ts(llmv2_root / "src" / "config" / "auditTaskDefs.ts")
-            src_jsons = build_rules.load_task_jsons(llmv2_root / "src" / "audit_tasks")
-            self.assertEqual(packaged["materials"], src_materials)
-            self.assertEqual([t["id"] for t in packaged["tasks"]], [d["id"] for d in src_defs])
-            for tdef in src_defs:
-                tid = tdef["id"]
-                src_j = src_jsons[tid]
-                cli_rule = json.loads(run_cli(CLI_PATH, "rule", "--task", tid).stdout)
-                expected_sections = {k: build_rules.normalize_compliance_terms(v) for k, v in src_j["sections"].items()}
-                self.assertEqual(cli_rule["sections"], expected_sections)
-
-        # 确认 tmg-audit 目录内不存在未替换的真实“合规”（排除 build_rules.py 的术语映射词典注释/变量定义）
+        # 确认 tmg-audit 目录内不存在未替换的真实“合规”以及“网页/LM Studio/Node/第二套模型”等无关表述
         for p in SKILL_DIR.rglob("*"):
             if not p.is_file() or p.name == "build_rules.py" or "__pycache__" in p.parts:
                 continue
@@ -106,6 +93,8 @@ class AcceptanceTests(unittest.TestCase):
             self.assertFalse(re.search(r"(?<!整)合规(?!则)", txt), f"{p.name} 存在未替换的“合规”用词")
             self.assertNotIn("流程流程遵从性", txt)
             self.assertNotIn("遵从性性", txt)
+            for forbidden in ("网页", "LM Studio", "Node", "第二套模型", "外部数据库", "llmv2"):
+                self.assertNotIn(forbidden, txt, f"{p.name} 存在无关表述：{forbidden}")
 
         # 验证 --raw 模式包含完整 role/rules/output/tail 原文
         raw_out = run_cli(CLI_PATH, "rule", "--task", "supplier_reply_compliance", "--raw").stdout
@@ -502,7 +491,7 @@ Subject: Re: A17 技术应答
 
             # 1. init 引导
             init_out = run_cli(installed_cli, "init").stdout
-            self.assertIn("TMG 生产设备采购流程遵从性审核（tmg-audit）", init_out)
+            self.assertIn("设备选型流程遵从性审核 Skill（tmg-audit）", init_out)
 
             # 2. 准备匿名材料并走完 prepare -> next -> batch -> commit-batch -> record -> verify-report -> report
             mats = clean / "project_A"

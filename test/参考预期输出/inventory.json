@@ -1,6 +1,6 @@
 {
-  "rules_sha256": "61659f084fe38dc6dd0335aee2d7694c26b312a824a50d01cac2b7cc3d7fd002",
-  "inputs_sha256": "fd9660d6a25b218f7b3804ca644bd71da4b2682d2b2212a4eed703f17085dd88",
+  "rules_sha256": "4f950ccdda31f36c421b1bc7bb3d77a21befcf64b906dc55634bbd226497a1b8",
+  "inputs_sha256": "434354545be5d8732d3453af92f5bfd06cd57c3adecbe99b44b060bf76cdfa24",
   "nodes": [
     {
       "node_id": "F0001",
@@ -146,16 +146,16 @@
       "is_hidden_page": false,
       "mount_label": "根目录输入",
       "role_kind": "document",
-      "sha256": "0d7c043b09139b8c5b9e4783994dc43702796a38d6846d641e291a858929fe86",
+      "sha256": "98dbbd6fdce4c97801ef5f27987ebe9fe84eca94624c801997f0c0e945bd58ce",
       "content_reused_from": null,
-      "stored_blob": "blobs/0d7c043b09139b8c.pptx",
-      "size_bytes": 20173,
+      "stored_blob": "blobs/98dbbd6fdce4c978.pptx",
+      "size_bytes": 20176,
       "status": "ok",
       "error_reason": null,
       "source_chain": [
         "A17-生产设备技术评估报告.pptx"
       ],
-      "parsed_ref": "0d7c043b09139b8c5b9e4783994dc43702796a38d6846d641e291a858929fe86",
+      "parsed_ref": "98dbbd6fdce4c97801ef5f27987ebe9fe84eca94624c801997f0c0e945bd58ce",
       "auto_role": "tech_evaluation_report",
       "auto_basis": "文件名"
     },
@@ -172,9 +172,9 @@
       "is_hidden_page": false,
       "mount_label": "第 8 页《供应商应答》",
       "role_kind": "document",
-      "sha256": "0ae73a659a7e938bf0c00d482d544421786b4b57d5d23d0b471ab185b77ad903",
+      "sha256": "f601a91ae78ce058d19732bff5e2446bc91ab8eeb36c4c106c80c6de8e477f03",
       "content_reused_from": null,
-      "stored_blob": "blobs/0ae73a659a7e938b.ole",
+      "stored_blob": "blobs/f601a91ae78ce058.ole",
       "size_bytes": 15360,
       "status": "ok",
       "error_reason": null,
@@ -182,7 +182,7 @@
         "A17-生产设备技术评估报告.pptx",
         "第 8 页《供应商应答》 -> 华泰精密回复.bin"
       ],
-      "parsed_ref": "0ae73a659a7e938bf0c00d482d544421786b4b57d5d23d0b471ab185b77ad903",
+      "parsed_ref": "f601a91ae78ce058d19732bff5e2446bc91ab8eeb36c4c106c80c6de8e477f03",
       "auto_role": null,
       "auto_basis": ""
     },
@@ -199,9 +199,9 @@
       "is_hidden_page": false,
       "mount_label": "OLE 内嵌对象",
       "role_kind": "document",
-      "sha256": "0977144e2dfa7e82414fc37a990af0fed4f42b3a34d9c0b229362b92bd34b851",
+      "sha256": "614d024d785aae240ac258535a0767ddfae21ae152baf459a98f062e57ed19e2",
       "content_reused_from": null,
-      "stored_blob": "blobs/0977144e2dfa7e82.msg",
+      "stored_blob": "blobs/614d024d785aae24.msg",
       "size_bytes": 13312,
       "status": "ok",
       "error_reason": null,
@@ -210,7 +210,7 @@
         "第 8 页《供应商应答》 -> 华泰精密回复.bin",
         "OLE 内嵌对象 -> 华泰精密回复.msg"
       ],
-      "parsed_ref": "0977144e2dfa7e82414fc37a990af0fed4f42b3a34d9c0b229362b92bd34b851",
+      "parsed_ref": "614d024d785aae240ac258535a0767ddfae21ae152baf459a98f062e57ed19e2",
       "auto_role": "supplier_reply_mail",
       "auto_basis": "邮件主题"
     },
@@ -227,9 +227,9 @@
       "is_hidden_page": false,
       "mount_label": "MSG 邮件附件",
       "role_kind": "document",
-      "sha256": "dd857f0e1080cd1ee4432ed60363a33ee288f393a853d60165d76a7caea2d1df",
+      "sha256": "e1003fbbe96cbac15b7198454616b8bfc863aec85ccc2ee8b4203c386a4e1037",
       "content_reused_from": null,
-      "stored_blob": "blobs/dd857f0e1080cd1e.zip",
+      "stored_blob": "blobs/e1003fbbe96cbac1.zip",
       "size_bytes": 6680,
       "status": "ok",
       "error_reason": null,
@@ -239,7 +239,7 @@
         "OLE 内嵌对象 -> 华泰精密回复.msg",
         "MSG 邮件附件 -> A17_华泰精密应答包.zip"
       ],
-      "parsed_ref": "dd857f0e1080cd1ee4432ed60363a33ee288f393a853d60165d76a7caea2d1df",
+      "parsed_ref": "e1003fbbe96cbac15b7198454616b8bfc863aec85ccc2ee8b4203c386a4e1037",
       "auto_role": null,
       "auto_basis": ""
     },
@@ -256,9 +256,9 @@
       "is_hidden_page": false,
       "mount_label": "ZIP 归档成员",
       "role_kind": "document",
-      "sha256": "c985b2e0a4e70410ef738065d5600dccdb83bb12305e359727adf7e01b741797",
+      "sha256": "1346fef18bb94f6e4d206477b104ee1035e579d604fc44e3a74f71b1a5ccbc7e",
       "content_reused_from": null,
-      "stored_blob": "blobs/c985b2e0a4e70410.xlsx",
+      "stored_blob": "blobs/1346fef18bb94f6e.xlsx",
       "size_bytes": 2373,
       "status": "ok",
       "error_reason": null,
@@ -269,7 +269,7 @@
         "MSG 邮件附件 -> A17_华泰精密应答包.zip",
         "ZIP 归档成员 -> 华泰精密_技术应答表.xlsx"
       ],
-      "parsed_ref": "c985b2e0a4e70410ef738065d5600dccdb83bb12305e359727adf7e01b741797",
+      "parsed_ref": "1346fef18bb94f6e4d206477b104ee1035e579d604fc44e3a74f71b1a5ccbc7e",
       "auto_role": "supplier_reply_mail",
       "auto_basis": "文件名"
     },
@@ -286,9 +286,9 @@
       "is_hidden_page": false,
       "mount_label": "ZIP 归档成员",
       "role_kind": "document",
-      "sha256": "2abfbea472d6e739fe23177ac807797b0b0ca2367d1fdddff484fd43b394a3d3",
+      "sha256": "44d1fd82e97cfbd8f69be18c5730ba78fb1e88b0b8553b25d328d9f4567786a8",
       "content_reused_from": null,
-      "stored_blob": "blobs/2abfbea472d6e739.pptx",
+      "stored_blob": "blobs/44d1fd82e97cfbd8.pptx",
       "size_bytes": 6181,
       "status": "ok",
       "error_reason": null,
@@ -299,7 +299,7 @@
         "MSG 邮件附件 -> A17_华泰精密应答包.zip",
         "ZIP 归档成员 -> 方案V2.pptx"
       ],
-      "parsed_ref": "2abfbea472d6e739fe23177ac807797b0b0ca2367d1fdddff484fd43b394a3d3",
+      "parsed_ref": "44d1fd82e97cfbd8f69be18c5730ba78fb1e88b0b8553b25d328d9f4567786a8",
       "auto_role": null,
       "auto_basis": ""
     },
@@ -360,33 +360,6 @@
       "parent_id": "F0006",
       "root_id": "F0006",
       "depth": 1,
-      "original_name": "icon_2.png",
-      "detected_format": "png",
-      "mime_type": "image/png",
-      "source_part": "ppt/media/icon_2.png",
-      "logical_page": 8,
-      "is_hidden_page": false,
-      "mount_label": "第 8 页《供应商应答》",
-      "role_kind": "attachment_icon",
-      "sha256": "567e3611094b537115a14c3a314014e8dfcb2b6e993ede8b2da85be93f200849",
-      "content_reused_from": "F0013",
-      "stored_blob": "blobs/567e3611094b5371.png",
-      "size_bytes": 69,
-      "status": "icon_only",
-      "error_reason": null,
-      "source_chain": [
-        "A17-生产设备技术评估报告.pptx",
-        "第 8 页《供应商应答》 -> icon_2.png"
-      ],
-      "parsed_ref": "567e3611094b537115a14c3a314014e8dfcb2b6e993ede8b2da85be93f200849",
-      "auto_role": "evaluation_sign_log",
-      "auto_basis": "同内容复用(F0013)"
-    },
-    {
-      "node_id": "F0015",
-      "parent_id": "F0006",
-      "root_id": "F0006",
-      "depth": 1,
       "original_name": "icon_1.png",
       "detected_format": "png",
       "mime_type": "image/png",
@@ -404,6 +377,33 @@
       "source_chain": [
         "A17-生产设备技术评估报告.pptx",
         "第 8 页《供应商应答》 -> icon_1.png"
+      ],
+      "parsed_ref": "567e3611094b537115a14c3a314014e8dfcb2b6e993ede8b2da85be93f200849",
+      "auto_role": "evaluation_sign_log",
+      "auto_basis": "同内容复用(F0013)"
+    },
+    {
+      "node_id": "F0015",
+      "parent_id": "F0006",
+      "root_id": "F0006",
+      "depth": 1,
+      "original_name": "icon_2.png",
+      "detected_format": "png",
+      "mime_type": "image/png",
+      "source_part": "ppt/media/icon_2.png",
+      "logical_page": 8,
+      "is_hidden_page": false,
+      "mount_label": "第 8 页《供应商应答》",
+      "role_kind": "attachment_icon",
+      "sha256": "567e3611094b537115a14c3a314014e8dfcb2b6e993ede8b2da85be93f200849",
+      "content_reused_from": "F0013",
+      "stored_blob": "blobs/567e3611094b5371.png",
+      "size_bytes": 69,
+      "status": "icon_only",
+      "error_reason": null,
+      "source_chain": [
+        "A17-生产设备技术评估报告.pptx",
+        "第 8 页《供应商应答》 -> icon_2.png"
       ],
       "parsed_ref": "567e3611094b537115a14c3a314014e8dfcb2b6e993ede8b2da85be93f200849",
       "auto_role": "evaluation_sign_log",
@@ -490,7 +490,7 @@
       "role_kind": "document",
       "logical_page": null,
       "source_part": "root",
-      "sha256": "0d7c043b09139b8c",
+      "sha256": "98dbbd6fdce4c978",
       "reused_from": null,
       "reason": "",
       "source_chain": "A17-生产设备技术评估报告.pptx"
@@ -504,7 +504,7 @@
       "role_kind": "document",
       "logical_page": 8,
       "source_part": "ppt/embeddings/oleObject1.bin",
-      "sha256": "0ae73a659a7e938b",
+      "sha256": "f601a91ae78ce058",
       "reused_from": null,
       "reason": "",
       "source_chain": "A17-生产设备技术评估报告.pptx -> 第 8 页《供应商应答》 -> 华泰精密回复.bin"
@@ -518,7 +518,7 @@
       "role_kind": "document",
       "logical_page": 8,
       "source_part": "\u0001Ole10Native",
-      "sha256": "0977144e2dfa7e82",
+      "sha256": "614d024d785aae24",
       "reused_from": null,
       "reason": "",
       "source_chain": "A17-生产设备技术评估报告.pptx -> 第 8 页《供应商应答》 -> 华泰精密回复.bin -> OLE 内嵌对象 -> 华泰精密回复.msg"
@@ -532,7 +532,7 @@
       "role_kind": "document",
       "logical_page": null,
       "source_part": "msg_attachment",
-      "sha256": "dd857f0e1080cd1e",
+      "sha256": "e1003fbbe96cbac1",
       "reused_from": null,
       "reason": "",
       "source_chain": "A17-生产设备技术评估报告.pptx -> 第 8 页《供应商应答》 -> 华泰精密回复.bin -> OLE 内嵌对象 -> 华泰精密回复.msg -> MSG 邮件附件 -> A17_华泰精密应答包.zip"
@@ -546,7 +546,7 @@
       "role_kind": "document",
       "logical_page": null,
       "source_part": "华泰精密_技术应答表.xlsx",
-      "sha256": "c985b2e0a4e70410",
+      "sha256": "1346fef18bb94f6e",
       "reused_from": null,
       "reason": "",
       "source_chain": "A17-生产设备技术评估报告.pptx -> 第 8 页《供应商应答》 -> 华泰精密回复.bin -> OLE 内嵌对象 -> 华泰精密回复.msg -> MSG 邮件附件 -> A17_华泰精密应答包.zip -> ZIP 归档成员 -> 华泰精密_技术应答表.xlsx"
@@ -560,7 +560,7 @@
       "role_kind": "document",
       "logical_page": null,
       "source_part": "方案V2.pptx",
-      "sha256": "2abfbea472d6e739",
+      "sha256": "44d1fd82e97cfbd8",
       "reused_from": null,
       "reason": "",
       "source_chain": "A17-生产设备技术评估报告.pptx -> 第 8 页《供应商应答》 -> 华泰精密回复.bin -> OLE 内嵌对象 -> 华泰精密回复.msg -> MSG 邮件附件 -> A17_华泰精密应答包.zip -> ZIP 归档成员 -> 方案V2.pptx"
@@ -596,20 +596,6 @@
     {
       "node_id": "F0014",
       "parent_id": "F0006",
-      "name": "icon_2.png",
-      "format": "png",
-      "state": "附件图标（非文档本体）",
-      "role_kind": "attachment_icon",
-      "logical_page": 8,
-      "source_part": "ppt/media/icon_2.png",
-      "sha256": "567e3611094b5371",
-      "reused_from": "F0013",
-      "reason": "内容哈希复用",
-      "source_chain": "A17-生产设备技术评估报告.pptx -> 第 8 页《供应商应答》 -> icon_2.png"
-    },
-    {
-      "node_id": "F0015",
-      "parent_id": "F0006",
       "name": "icon_1.png",
       "format": "png",
       "state": "附件图标（非文档本体）",
@@ -620,6 +606,20 @@
       "reused_from": "F0013",
       "reason": "内容哈希复用",
       "source_chain": "A17-生产设备技术评估报告.pptx -> 第 8 页《供应商应答》 -> icon_1.png"
+    },
+    {
+      "node_id": "F0015",
+      "parent_id": "F0006",
+      "name": "icon_2.png",
+      "format": "png",
+      "state": "附件图标（非文档本体）",
+      "role_kind": "attachment_icon",
+      "logical_page": 8,
+      "source_part": "ppt/media/icon_2.png",
+      "sha256": "567e3611094b5371",
+      "reused_from": "F0013",
+      "reason": "内容哈希复用",
+      "source_chain": "A17-生产设备技术评估报告.pptx -> 第 8 页《供应商应答》 -> icon_2.png"
     }
   ],
   "issues": [

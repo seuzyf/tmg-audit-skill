@@ -177,7 +177,7 @@ def build_and_verify(llmv2_root: Path, out_path: Path | None = None) -> dict[str
 
     special_policies = {
         "org_domains_default": ["huawei.com"],
-        "rule_version": "llmv2-unified-v1",
+        "rule_version": "unified-v1",
         "timeline_nodes": [
             {"seq": 1, "id": "tech_standard_sign", "label": "技术标准会签", "source_role": "technical_standard"},
             {"seq": 2, "id": "standard_review_meeting", "label": "技术标准评审会议", "source_role": "review_meeting_minutes"},
@@ -196,12 +196,12 @@ def build_and_verify(llmv2_root: Path, out_path: Path | None = None) -> dict[str
 
     payload: dict[str, Any] = {
         "schema_version": "1.0.0",
-        "rule_version": "llmv2-unified-v1",
+        "rule_version": "unified-v1",
         "term_policy": "全部审核术语已统一为“流程遵从性”口径（保留原14项任务结构、检查点与异常阈值）",
         "source_mapping": {
-            "materials": "src/config/materials.ts",
-            "task_defs": "src/config/auditTaskDefs.ts",
-            "task_jsons": "src/audit_tasks/*.json (排除 prompt copy.txt 与 src/equipment_audit/prompt.txt)",
+            "materials": "9 类设备选型采购送审材料定义",
+            "task_defs": "14 项审核任务顺序、requires 与 optional 依赖定义",
+            "task_jsons": "14 项逐条审核规则、异常等级与报告格式定义",
         },
         "materials": materials,
         "tasks": unified_tasks,
