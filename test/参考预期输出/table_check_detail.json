@@ -1,0 +1,79 @@
+{
+  "has_formal_benchmark": true,
+  "benchmark_notice": "",
+  "total_cells_checked": 6,
+  "summary_counts": {
+    "D": 1,
+    "C": 1,
+    "B": 1
+  },
+  "sheets": [
+    {
+      "node_id": "F0010",
+      "sheet": "技术参数应答",
+      "clause_count": 3,
+      "vendor_count": 2,
+      "expected_cells": 6,
+      "checked_cells": 6,
+      "vendors": {
+        "华泰精密": {
+          "total": 3,
+          "rule_d": 1,
+          "rule_c": 1,
+          "rule_b": 0,
+          "rule_a_candidate": 1,
+          "risk_level": "🔴 高风险"
+        },
+        "科远装备": {
+          "total": 3,
+          "rule_d": 0,
+          "rule_c": 0,
+          "rule_b": 1,
+          "rule_a_candidate": 2,
+          "risk_level": "🟡 低风险"
+        }
+      },
+      "findings": [
+        {
+          "rule": "C",
+          "level": "🟠 实质性不足",
+          "node_id": "F0010",
+          "sheet": "技术参数应答",
+          "row_no": 3,
+          "clause": "1.1",
+          "vendor": "华泰精密",
+          "requirement": "额定氮气流量 >= 10 L/min",
+          "reply": "8 L/min",
+          "remark": "",
+          "detail": "参数不达标（要求 额定氮气流量 >= 10 L/min，实答 8 L/min，差额 2 l/min）"
+        },
+        {
+          "rule": "B",
+          "level": "🟡 备注存疑",
+          "node_id": "F0010",
+          "sheet": "技术参数应答",
+          "row_no": 3,
+          "clause": "1.1",
+          "vendor": "科远装备",
+          "requirement": "额定氮气流量 >= 10 L/min",
+          "reply": "满足",
+          "remark": "仅适用于标准机型配置",
+          "detail": "附带备注条件需复核：仅适用于标准机型配置"
+        },
+        {
+          "rule": "D",
+          "level": "🔴 严重偏离",
+          "node_id": "F0010",
+          "sheet": "技术参数应答",
+          "row_no": 4,
+          "clause": "1.2",
+          "vendor": "华泰精密",
+          "requirement": "静电防护 ESD 接地电阻 <= 10 Ω",
+          "reply": "[空白未填]",
+          "remark": "",
+          "detail": "未填写有效答复、存在未计算公式、空话推诿或明确偏离"
+        }
+      ]
+    }
+  ]
+}

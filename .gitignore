@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+Thumbs.db
+run_out/
+tmp_run/
+*.sqlite
+*.tmp

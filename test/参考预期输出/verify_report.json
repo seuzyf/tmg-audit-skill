@@ -1,0 +1,139 @@
+{
+  "verified_count": 3,
+  "details": [
+    {
+      "task_id": "req_satisfaction",
+      "verdict": "通过",
+      "ok": true,
+      "cited_eids": [
+        "E0003",
+        "E0004"
+      ],
+      "cited_fids": [],
+      "invalid_eids": [],
+      "invalid_fids": [],
+      "verified_details": [
+        {
+          "unit_id": "E0003",
+          "node_id": "F0003",
+          "file_name": "A17-生产设备引入需求评审表_机关.txt",
+          "sha256_short": "50028b678c36",
+          "version_tag": "",
+          "logical_page": null,
+          "location": "正文",
+          "citation_path": "A17-生产设备引入需求评审表_机关.txt → 正文",
+          "snippet": "《生产设备引入需求评审表_机关》\r 项目：A17\r 需求1：额定氮气流量 >= 10 L/min\r 需求2：静电防护 ESD 接地电阻 <= 10 Ω\r 需求3：具备网络安全隔离与 DFS 兼容能力"
+        },
+        {
+          "unit_id": "E0004",
+          "node_id": "F0004",
+          "file_name": "A17-生产设备技术标准.pdf",
+          "sha256_short": "23560f5da5df",
+          "version_tag": "",
+          "logical_page": 1,
+          "location": "第1页",
+          "citation_path": "A17-生产设备技术标准.pdf → 第1页",
+          "snippet": "Production Equipment Technical Standard A17 Sign Time: 2026-12-06 16:00 +0800 Key Requirement: Yes Network Security, DFS, ESD included. Flow >= 10 L/min"
+        }
+      ]
+    },
+    {
+      "task_id": "timeline_check",
+      "verdict": "异常",
+      "ok": true,
+      "cited_eids": [
+        "E0001",
+        "E0002",
+        "E0004",
+        "E0013"
+      ],
+      "cited_fids": [
+        "F0008"
+      ],
+      "invalid_eids": [],
+      "invalid_fids": [],
+      "verified_details": [
+        {
+          "unit_id": "E0001",
+          "node_id": "F0001",
+          "file_name": "A17-TMG评审纪要.txt",
+          "sha256_short": "85882ba22996",
+          "version_tag": "",
+          "logical_page": null,
+          "location": "正文",
+          "citation_path": "A17-TMG评审纪要.txt → 正文",
+          "snippet": "《技术评估报告 TMG 评审纪要》\r TMG 评审会议时间：2026-12-12 10:00 +0800\r 项目名称：A17设备引入\r 评审建议：科远装备、华泰精密"
+        },
+        {
+          "unit_id": "E0002",
+          "node_id": "F0002",
+          "file_name": "A17-技术标准评审会议纪要邮件.eml",
+          "sha256_short": "539049fb08b2",
+          "version_tag": "",
+          "logical_page": null,
+          "location": "消息段1 (L1-L2)",
+          "citation_path": "A17-技术标准评审会议纪要邮件.eml → 消息段1 (L1-L2)",
+          "snippet": "[消息段1 | 引用层:0 | L1-L2] From: pm@huawei.com To: team@huawei.com Subject: 技术标准评审会议纪要邮件 - 项目A17 原始时间: Tue, 08 Dec 2026 18:30:00 +0800 -> UTC+8: 2026-12-08T18:30:00+08:00 会议召开时间：2026年12月8日 10:00 +0800 会议纪"
+        },
+        {
+          "unit_id": "E0004",
+          "node_id": "F0004",
+          "file_name": "A17-生产设备技术标准.pdf",
+          "sha256_short": "23560f5da5df",
+          "version_tag": "",
+          "logical_page": 1,
+          "location": "第1页",
+          "citation_path": "A17-生产设备技术标准.pdf → 第1页",
+          "snippet": "Production Equipment Technical Standard A17 Sign Time: 2026-12-06 16:00 +0800 Key Requirement: Yes Network Security, DFS, ESD included. Flow >= 10 L/min"
+        },
+        {
+          "unit_id": "E0013",
+          "node_id": "F0006",
+          "file_name": "A17-生产设备技术评估报告.pptx",
+          "sha256_short": "0d7c043b0913",
+          "version_tag": "",
+          "logical_page": 8,
+          "location": "第8页",
+          "citation_path": "A17-生产设备技术评估报告.pptx → 第8页",
+          "snippet": "[PPT 逻辑第 8 页 | 页脚编号:7 | 部件:ppt/slides/slide9.xml] 供应商应答 本页内嵌华泰精密应答邮件及附件包（含1个模拟损坏归档用于演示容错）。 [本页子对象索引（独立编号，未拼入后代全文）]   - F0007 华泰精密回复.bin (ole, document, 状态:ok)   - F0012 模拟损坏备份.zip (zip, document, 状态:c"
+        }
+      ]
+    },
+    {
+      "task_id": "supplier_reply_compliance",
+      "verdict": "异常",
+      "ok": true,
+      "cited_eids": [
+        "E0018",
+        "E0021"
+      ],
+      "cited_fids": [],
+      "invalid_eids": [],
+      "invalid_fids": [],
+      "verified_details": [
+        {
+          "unit_id": "E0018",
+          "node_id": "F0010",
+          "file_name": "华泰精密_技术应答表.xlsx",
+          "sha256_short": "c985b2e0a4e7",
+          "version_tag": "",
+          "logical_page": null,
+          "location": "技术参数应答",
+          "citation_path": "A17-生产设备技术评估报告.pptx → 第 8 页《供应商应答》 -> 华泰精密回复.bin → OLE 内嵌对象 -> 华泰精密回复.msg → MSG 邮件附件 -> A17_华泰精密应答包.zip → ZIP 归档成员 -> 华泰精密_技术应答表.xlsx → 技术参数应答",
+          "snippet": "[工作表 技术参数应答 | 表头] 条款号 | 技术指标要求 | 华泰精密 / 答复 | 华泰精密 / 备注 | 科远装备 / 答复 | 科远装备 / 备注 第3行: 1.1 | 额定氮气流量 >= 10 L/min | 8 L/min | [空白] | 满足 | 仅适用于标准机型配置 第4行: 1.2 | 静电防护 ESD 接地电阻 <= 10 Ω | [空白] | [空白] | 满足 | 确认"
+        },
+        {
+          "unit_id": "E0021",
+          "node_id": "F0011",
+          "file_name": "方案V2.pptx",
+          "sha256_short": "2abfbea472d6",
+          "version_tag": "V2",
+          "logical_page": 3,
+          "location": "第3页",
+          "citation_path": "A17-生产设备技术评估报告.pptx → 第 8 页《供应商应答》 -> 华泰精密回复.bin → OLE 内嵌对象 -> 华泰精密回复.msg → MSG 邮件附件 -> A17_华泰精密应答包.zip → ZIP 归档成员 -> 方案V2.pptx → 第3页",
+          "snippet": "[PPT 逻辑第 3 页 | 页脚编号:2 | 部件:ppt/slides/slide14.xml] 流量参数 项目 A17 流量实测值：8 L/min（未达 10 L/min 要求）"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "project_filter": "A17",
+  "org_domains": [
+    "huawei.com"
+  ],
+  "nodes": [
+    {
+      "label": "1. 技术标准会签",
+      "data": null
+    },
+    {
+      "label": "2. 技术标准评审会议",
+      "data": {
+        "node_id": "F0002",
+        "material_role": "review_meeting_minutes",
+        "kind": "standard_review_meeting",
+        "raw_text": "会议召开时间：2026年12月8日 10:00 +0800",
+        "utc8_time": "2026-12-08T10:00:00+08:00",
+        "date_only": false,
+        "original_tz": "+08:00",
+        "tz_assumption": "由原时区 +08:00 换算至 UTC+8",
+        "source": "F0002 (A17-技术标准评审会议纪要邮件.eml)",
+        "is_ocr_or_image": false,
+        "is_final": false,
+        "is_earliest": false
+      }
+    },
+    {
+      "label": "3. 华为邮箱最早发送本项目技术应答材料",
+      "data": {
+        "utc8_time": "2026-12-09T14:05:00+08:00",
+        "raw_time": "2026年12月9日 14:05 +0800",
+        "date_only": false,
+        "original_tz": "+08:00",
+        "tz_assumption": "由原时区 +08:00 换算至 UTC+8",
+        "from": "李工 <li@huawei.com>",
+        "to": "sales@huatai-demo.example",
+        "subject": "项目 A17 技术应答要求 V2",
+        "action": "huawei_send_spec",
+        "action_quote": "请按本次所附 A17 技术标准 V2 完成技术应答并提交技术方案。",
+        "source": "F0008 消息段3 (L9-L15)",
+        "cite_tag": "据引用邮件（第 2 层引用）",
+        "quote_depth": 2,
+        "is_quote_only": true,
+        "quote_warning": "该记录仅来自引用邮件正文，可证明曾发出/提及相关要求，但不足以单独验证当时所附文件的完整内容",
+        "is_ocr_or_image": false
+      }
+    },
+    {
+      "label": "4. 技术评估报告会签日志最早评审",
+      "data": null
+    },
+    {
+      "label": "5. TMG 评审会议",
+      "data": {
+        "node_id": "F0001",
+        "material_role": "tmg_review_minutes",
+        "kind": "tmg_review_meeting",
+        "raw_text": "TMG 评审会议时间：2026-12-12 10:00 +0800",
+        "utc8_time": "2026-12-12T10:00:00+08:00",
+        "date_only": false,
+        "original_tz": "+08:00",
+        "tz_assumption": "由原时区 +08:00 换算至 UTC+8",
+        "source": "F0001 (A17-TMG评审纪要.txt)",
+        "is_ocr_or_image": false,
+        "is_final": false,
+        "is_earliest": false
+      }
+    }
+  ],
+  "relations": [
+    {
+      "seq": 1,
+      "pair": "会签 < 标准评审",
+      "left_label": "1. 技术标准会签",
+      "left_time": null,
+      "right_label": "2. 技术标准评审会议",
+      "right_time": "2026-12-08T10:00:00+08:00",
+      "status": "🔴 严重异常（缺少证据）",
+      "detail": "前项时间缺失"
+    },
+    {
+      "seq": 2,
+      "pair": "标准评审 < 技术应答最早发送",
+      "left_label": "2. 技术标准评审会议",
+      "left_time": "2026-12-08T10:00:00+08:00",
+      "right_label": "3. 华为邮箱最早发送本项目技术应答材料",
+      "right_time": "2026-12-09T14:05:00+08:00",
+      "status": "✅ 通过",
+      "detail": "2026-12-08T10:00:00+08:00 早于 2026-12-09T14:05:00+08:00"
+    },
+    {
+      "seq": 3,
+      "pair": "技术应答最早发送 < 评估报告会签",
+      "left_label": "3. 华为邮箱最早发送本项目技术应答材料",
+      "left_time": "2026-12-09T14:05:00+08:00",
+      "right_label": "4. 技术评估报告会签日志最早评审",
+      "right_time": null,
+      "status": "🔴 严重异常（缺少证据）",
+      "detail": "后项时间缺失"
+    },
+    {
+      "seq": 4,
+      "pair": "评估报告会签 < TMG 评审",
+      "left_label": "4. 技术评估报告会签日志最早评审",
+      "left_time": null,
+      "right_label": "5. TMG 评审会议",
+      "right_time": "2026-12-12T10:00:00+08:00",
+      "status": "🔴 严重异常（缺少证据）",
+      "detail": "前项时间缺失"
+    }
+  ],
+  "conflicts": [],
+  "huawei_send_history": [
+    {
+      "node_id": "F0008",
+      "segment_seq": 3,
+      "quote_depth": 2,
+      "is_quote_only": true,
+      "line_range": "L9-L15",
+      "from": "李工 <li@huawei.com>",
+      "to": "sales@huatai-demo.example",
+      "subject": "项目 A17 技术应答要求 V2",
+      "raw_time": "2026年12月9日 14:05 +0800",
+      "utc8_time": "2026-12-09T14:05:00+08:00",
+      "date_only": false,
+      "original_tz": "+08:00",
+      "tz_assumption": "由原时区 +08:00 换算至 UTC+8",
+      "sender_domain": "huawei.com",
+      "action": "huawei_send_spec",
+      "action_quote": "请按本次所附 A17 技术标准 V2 完成技术应答并提交技术方案。",
+      "projects": [
+        "A17",
+        "V2"
+      ],
+      "versions": [
+        "V2"
+      ],
+      "mentioned_attachments": [],
+      "body": "请按本次所附 A17 技术标准 V2 完成技术应答并提交技术方案。",
+      "recipient_domains": [
+        "huatai-demo.example"
+      ]
+    }
+  ],
+  "excluded_candidates": [
+    {
+      "node_id": "F0002",
+      "segment_seq": 1,
+      "utc8_time": "2026-12-08T18:30:00+08:00",
+      "from": "pm@huawei.com",
+      "subject": "技术标准评审会议纪要邮件 - 项目A17",
+      "action": "standard_review_meeting",
+      "quote_depth": 0,
+      "reason": "业务动作(standard_review_meeting)非发送技术应答材料；收件人均为内部邮箱（内部转发）"
+    },
+    {
+      "node_id": "F0008",
+      "segment_seq": 1,
+      "utc8_time": "2026-12-11T17:45:00+08:00",
+      "from": "华泰精密项目组 <sales@huatai-demo.example>",
+      "subject": "Re: 项目 A17 技术应答与技术方案",
+      "action": "supplier_reply",
+      "quote_depth": 0,
+      "reason": "发件域 huatai-demo.example 不属于目标组织域 ['huawei.com']；业务动作为供应商回复，非采购方发出"
+    },
+    {
+      "node_id": "F0008",
+      "segment_seq": 2,
+      "utc8_time": "2026-12-10T09:30:00+08:00",
+      "from": "华泰精密项目组 <sales@huatai-demo.example>",
+      "subject": "Re: 项目 A17 技术应答要求 V2",
+      "action": "ack_receipt",
+      "quote_depth": 1,
+      "reason": "发件域 huatai-demo.example 不属于目标组织域 ['huawei.com']；业务动作(ack_receipt)非发送技术应答材料"
+    },
+    {
+      "node_id": "F0008",
+      "segment_seq": 4,
+      "utc8_time": "2026-12-07T09:20:00+08:00",
+      "from": "李工 <li@huawei.com>",
+      "subject": "A17 评审会议排期确认",
+      "action": "scheduling",
+      "quote_depth": 3,
+      "reason": "业务动作为会议排期询问，非正式发送技术应答材料"
+    }
+  ]
+}
