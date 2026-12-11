@@ -1,9 +1,9 @@
 ---
-name: tmg-audit
+name: equipment-selection-audit
 description: 设备选型流程遵从性审核 Skill：在本地对生产设备采购与选型材料执行 14 项流程遵从性检查。支持初始化依赖检查与一键安装、中文首次引导、多格式递归解包（PPTX/DOCX/XLSX/EML/MSG/OLE/ZIP/PDF）、邮件多层引用时间逻辑核对、超长上下文分批核销与证据反查，输出中文预检表、单项报告、总报告与三态附件清单。
 ---
 
-# 设备选型流程遵从性审核 Skill（tmg-audit）
+# 设备选型流程遵从性审核 Skill（equipment-selection-audit）
 
 ## 0. 初始化、依赖检查与中文引导（必读）
 

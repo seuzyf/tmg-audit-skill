@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import escape
 
-SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "tmg-audit" / "scripts"
+SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "equipment-selection-audit" / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 

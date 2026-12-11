@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""设备选型流程遵从性审核 Skill（tmg-audit）— 初始化依赖检测、自动安装与中文引导模块。"""
+"""设备选型流程遵从性审核 Skill（equipment-selection-audit）— 初始化依赖检测、自动安装与中文引导模块。"""
 from __future__ import annotations
 
 import importlib.util
@@ -111,7 +111,7 @@ def install_dependencies(requirements_path: Path) -> dict[str, Any]:
 def render_init_guide(rules: dict[str, Any], caps: dict[str, Any], install_result: dict[str, Any] | None = None) -> str:
     """生成初始化后优先展示依赖状态、安装方法与中文使用引导的 Markdown。"""
     lines: list[str] = [
-        "# 设备选型流程遵从性审核 Skill（tmg-audit）— 初始化与环境检查",
+        "# 设备选型流程遵从性审核 Skill（equipment-selection-audit）— 初始化与环境检查",
         "",
         "本 Skill 用于在本地对生产设备采购与选型材料执行 14 项流程遵从性审核，直接提供文件、压缩包、邮件或项目目录即可工作。",
         "",
@@ -180,9 +180,9 @@ def render_init_guide(rules: dict[str, Any], caps: dict[str, Any], install_resul
         "## 四、接下来你可以这样直接开始",
         "",
         "1. **全流程预检并自动审核**：",
-        "   > 使用 tmg-audit 审核 `./项目A材料` 目录，先列出能做哪些检查、还缺什么，然后依次审核并给我总报告和单项报告。",
+        "   > 使用 equipment-selection-audit 审核 `./项目A材料` 目录，先列出能做哪些检查、还缺什么，然后依次审核并给我总报告和单项报告。",
         "2. **仅做材料预检与附件深挖**：",
-        "   > 先用 tmg-audit 预检 `./A17-技术评估报告.pptx` 和 `./邮件归档.zip`，看看里面都包含什么材料、能启动哪些检查。",
+        "   > 先用 equipment-selection-audit 预检 `./A17-技术评估报告.pptx` 和 `./邮件归档.zip`，看看里面都包含什么材料、能启动哪些检查。",
         "3. **只审指定检查项**：",
         "   > 对 `./项目材料` 只做「时间逻辑检查」和「供应商应答符合性」。",
         "4. **缺件时部分审核 / 按编号纠正材料归类**：",

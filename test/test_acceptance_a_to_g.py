@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""tmg-audit 全套验收自动化测试（覆盖 A、B、C、D、E、F、G 全部要求）。"""
+"""equipment-selection-audit 全套验收自动化测试（覆盖 A、B、C、D、E、F、G 全部要求）。"""
 from __future__ import annotations
 
 import json
@@ -14,8 +14,8 @@ from pathlib import Path
 
 TESTS_DIR = Path(__file__).resolve().parent
 DELIVERY_DIR = TESTS_DIR.parent
-SKILL_DIR = DELIVERY_DIR / "tmg-audit"
-ZIP_PATH = DELIVERY_DIR / "tmg-audit.zip"
+SKILL_DIR = DELIVERY_DIR / "equipment-selection-audit"
+ZIP_PATH = DELIVERY_DIR / "equipment-selection-audit.zip"
 CLI_PATH = SKILL_DIR / "scripts" / "tmg_audit.py"
 RULES_BUILD = SKILL_DIR / "scripts" / "build_rules.py"
 
@@ -60,7 +60,7 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertEqual(tl_task["source_json"], "timeline_check.json")
 
         init_res = run_cli(CLI_PATH, "init")
-        self.assertIn("设备选型流程遵从性审核 Skill（tmg-audit）— 初始化与环境检查", init_res.stdout)
+        self.assertIn("设备选型流程遵从性审核 Skill（equipment-selection-audit）— 初始化与环境检查", init_res.stdout)
         self.assertIn("运行环境与依赖检查", init_res.stdout)
         self.assertIn("requirements.txt", init_res.stdout)
         self.assertIn("init --install-deps", init_res.stdout)
@@ -85,7 +85,7 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(cli_rule["inputs"], tpkg["inputs"])
             self.assertEqual(cli_rule["tail"], tpkg.get("tail", ""))
 
-        # 确认 tmg-audit 目录内不存在未替换的真实“合规”以及“网页/LM Studio/Node/第二套模型”等无关表述
+        # 确认 equipment-selection-audit 目录内不存在未替换的真实“合规”以及“网页/LM Studio/Node/第二套模型”等无关表述
         for p in SKILL_DIR.rglob("*"):
             if not p.is_file() or p.name == "build_rules.py" or "__pycache__" in p.parts:
                 continue
@@ -481,17 +481,17 @@ Subject: Re: A17 技术应答
             self.assertIn("失效", stale_res.stderr)
 
     def test_E_clean_zip_install_end_to_end(self) -> None:
-        """验收 E：将 tmg-audit.zip 解压到与源码无关的干净临时目录并完整端到端运行。"""
+        """验收 E：将 equipment-selection-audit.zip 解压到与源码无关的干净临时目录并完整端到端运行。"""
         with tempfile.TemporaryDirectory() as tmp:
             clean = Path(tmp)
             with zipfile.ZipFile(ZIP_PATH, "r") as zf:
                 zf.extractall(clean)
-            installed_cli = clean / "tmg-audit" / "scripts" / "tmg_audit.py"
+            installed_cli = clean / "equipment-selection-audit" / "scripts" / "tmg_audit.py"
             self.assertTrue(installed_cli.exists())
 
             # 1. init 引导
             init_out = run_cli(installed_cli, "init").stdout
-            self.assertIn("设备选型流程遵从性审核 Skill（tmg-audit）", init_out)
+            self.assertIn("设备选型流程遵从性审核 Skill（equipment-selection-audit）", init_out)
 
             # 2. 准备匿名材料并走完 prepare -> next -> batch -> commit-batch -> record -> verify-report -> report
             mats = clean / "project_A"

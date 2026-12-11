@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""tmg-audit Skill 统一本地 CLI 入口。"""
+"""equipment-selection-audit Skill 统一本地 CLI 入口。"""
 from __future__ import annotations
 
 import argparse

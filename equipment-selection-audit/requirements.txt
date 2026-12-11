@@ -1,4 +1,4 @@
-# 设备选型流程遵从性审核 Skill（tmg-audit）依赖清单
+# 设备选型流程遵从性审核 Skill（equipment-selection-audit）依赖清单
 # 初始化或首次部署时请先执行：pip install -r requirements.txt
 # 或运行：python scripts/tmg_audit.py init --install-deps
 
